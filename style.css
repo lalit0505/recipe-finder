@@ -1,21 +1,220 @@
+:root {
+  --bg-color: #f3f4f6;
+  --text-color: #1f2937;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(255, 255, 255, 0.5);
+  --primary-color: #ec4899;
+  --primary-hover: #db2777;
+  --secondary-bg: #ffffff;
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-color: #111827;
+  --text-color: #f9fafb;
+  --card-bg: rgba(31, 41, 55, 0.7);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --primary-color: #f472b6;
+  --primary-hover: #ec4899;
+  --secondary-bg: #1f2937;
+  --input-bg: rgba(17, 24, 39, 0.8);
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  font-family: Arial;
-  text-align: center;
-}
-
-#recipesContainer {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
 }
 
-.recipe {
-  border: 1px solid #ccc;
-  margin: 10px;
-  padding: 10px;
-  width: 200px;
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
 }
 
-.recipe img {
+.logo h1 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.nav-controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.theme-btn {
+  font-size: 1.2rem;
+  background: var(--secondary-bg);
+  border: 1px solid var(--card-border);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Hero & Search */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: rgba(236, 72, 153, 0.1);
+}
+
+.hero-content h2 { margin-bottom: 0.5rem; }
+.hero-content p { margin-bottom: 2rem; opacity: 0.8; }
+
+.search-container input {
   width: 100%;
+  max-width: 500px;
+  padding: 1rem 1.5rem;
+  border-radius: 30px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-color);
+  outline: none;
 }
+
+/* Controls */
+.controls-section {
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.controls-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+.control-group select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--card-border);
+}
+
+/* Recipes */
+.recipes-section {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.recipe-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.recipe-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.recipe-category {
+  font-size: 0.8rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.recipe-title { margin-bottom: 1rem; }
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+/* Pagination */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.page-btn {
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--card-border);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: var(--secondary-bg);
+  color: var(--text-color);
+  width: 90%; max-width: 600px; max-height: 90vh;
+  border-radius: 12px;
+  padding: 2rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.modal-body h2 { color: var(--primary-color); margin-bottom: 1rem; }
+.modal-body h3 { margin-top: 1rem; margin-bottom: 0.5rem; }
+.modal-body ul { margin-left: 20px; }
+.modal-body p { white-space: pre-line; }

@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <title>🍽️ Recipe Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culina | Recipe Finder</title>
+  <meta name="description" content="Discover, search, and save delicious recipes from around the world.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>🍽️ Recipe Finder</h1>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">
+      <h1>🍽️ Culina</h1>
+    </div>
+    <div class="nav-controls">
+      <button id="themeToggleBtn" class="nav-btn theme-btn" aria-label="Toggle Theme">☀️</button>
+    </div>
+  </header>
 
-  <div>
-    <input type="text" id="searchInput" placeholder="Search recipes...">
-    <button onclick="searchRecipes()">Search</button>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h2>What are you craving?</h2>
+        <p>Find recipes using ingredients or dish names.</p>
+        <div class="search-container">
+          <input type="text" id="searchInput" placeholder="Search for chicken, pasta, beef..." autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Section: Filters and Sorts -->
+    <section class="controls-section">
+      <div class="controls-wrapper">
+        <div class="control-group">
+          <label for="categoryFilter">Category:</label>
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <!-- Categories will be dynamically injected here -->
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="sortSelect">Sort By:</label>
+          <select id="sortSelect">
+            <option value="default">Default</option>
+            <option value="az">A-Z</option>
+            <option value="za">Z-A</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <section class="recipes-section">
+      <div id="loadingIndicator" class="loading-spinner hidden"></div>
+      <div id="errorMessage" class="error-msg hidden"></div>
+      
+      <div id="recipesContainer" class="recipes-grid">
+        <!-- Recipe Cards Injected Here -->
+      </div>
+      
+      <!-- Pagination -->
+      <div id="paginationControls" class="pagination-controls hidden">
+        <button id="prevPageBtn" class="page-btn">Previous</button>
+        <span id="pageInfo">Page 1 of 1</span>
+        <button id="nextPageBtn" class="page-btn">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Recipe Detail Modal -->
+  <div id="recipeModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="close-btn">&times;</button>
+      <div id="modalBody" class="modal-body">
+        <!-- Modal content injected dynamically -->
+      </div>
+    </div>
   </div>
-
-  <p id="loading" style="display:none;">Loading...</p>
-
-  <div id="recipesContainer"></div>
 
   <script src="script.js"></script>
 </body>
